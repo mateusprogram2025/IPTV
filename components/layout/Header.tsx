@@ -58,6 +58,9 @@ export function Header() {
           ))}
         </nav>
         <div className="flex items-center gap-2">
+          <Link href="/entrar" className="hidden rounded-full border border-white/15 px-4 py-2 text-sm font-semibold text-white/75 transition hover:border-red/50 hover:text-white sm:inline-flex">
+            Entrar
+          </Link>
           <a href={waLink(WA_MESSAGES.monthly)} target="_blank" rel="noopener noreferrer" className="hidden items-center gap-2 rounded-full bg-gradient-to-r from-red to-red-dark px-5 py-2 text-sm font-bold text-white shadow-[0_0_20px_rgba(240,0,36,0.4)] transition hover:scale-[1.03] hover:shadow-[0_0_30px_rgba(255,38,63,0.6)] sm:inline-flex">
             ASSINAR AGORA
           </a>
@@ -85,7 +88,10 @@ export function Header() {
                   </a>
                 ))}
               </div>
-              <div className="mt-auto pt-7">
+              <div className="mt-auto space-y-3 pt-7">
+                <Link href="/entrar" onClick={() => setOpen(false)} className="inline-flex min-h-12 w-full items-center justify-center rounded-full border border-white/15 px-5 py-3 text-xs font-extrabold tracking-wide text-white">
+                  ENTRAR NA MINHA CONTA
+                </Link>
                 <a href={waLink(WA_MESSAGES.doubts)} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)} className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-gradient-to-r from-red to-red-dark px-5 py-3 text-xs font-extrabold tracking-wide text-white shadow-[0_10px_30px_rgba(240,0,36,0.2)]">
                   FALAR COM A EQUIPE
                 </a>
