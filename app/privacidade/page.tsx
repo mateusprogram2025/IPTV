@@ -1,4 +1,10 @@
+import type { Metadata } from "next";
 import { InstitutionalPage } from "@/components/pages/InstitutionalPage";
+
+export const metadata: Metadata = {
+  title: "Política de Privacidade",
+  description: "Consulte as informações de privacidade e o tratamento de dados nos canais utilizados pelo IPTV Play Brasil.",
+};
 
 export default function PrivacidadePage() {
   return (

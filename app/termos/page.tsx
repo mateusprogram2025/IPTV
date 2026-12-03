@@ -1,4 +1,10 @@
+import type { Metadata } from "next";
 import { InstitutionalPage } from "@/components/pages/InstitutionalPage";
+
+export const metadata: Metadata = {
+  title: "Termos de Uso",
+  description: "Consulte os termos que descrevem o funcionamento e as condições divulgadas pelo IPTV Play Brasil.",
+};
 
 export default function TermosPage() {
   return (

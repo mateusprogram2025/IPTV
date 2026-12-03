@@ -223,3 +223,108 @@ button:focus-visible {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* Institutional pages */
+.institutional-page {
+  background:
+    radial-gradient(ellipse at 82% 12%, rgba(240, 0, 36, 0.075), transparent 34%),
+    linear-gradient(180deg, rgba(7, 8, 13, 0.35), transparent 42%);
+}
+
+.institutional-glow {
+  pointer-events: none;
+  position: absolute;
+  top: 8rem;
+  left: -16rem;
+  width: 34rem;
+  height: 34rem;
+  border-radius: 9999px;
+  background: rgba(143, 0, 24, 0.12);
+  filter: blur(110px);
+}
+
+.institutional-card {
+  position: relative;
+  isolation: isolate;
+}
+
+.institutional-content h2 {
+  margin-top: 2rem;
+  color: #fff;
+  font-family: var(--font-space), system-ui, sans-serif;
+  font-size: clamp(1.02rem, 2vw, 1.18rem);
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: -0.018em;
+}
+
+.institutional-content h2:first-child {
+  margin-top: 0.25rem;
+}
+
+.institutional-content p {
+  color: rgba(255, 255, 255, 0.62);
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+
+.institutional-content ul,
+.institutional-content ol {
+  padding-left: 1.35rem;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.institutional-content li {
+  padding-left: 0.2rem;
+  line-height: 1.8;
+}
+
+.institutional-content li::marker {
+  color: #ff263f;
+}
+
+.institutional-content a:not([class]) {
+  color: #ff5265;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.skip-to-content {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  transform: translateY(-160%);
+  border-radius: 9999px;
+  background: #f00024;
+  padding: 0.75rem 1rem;
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  transition: transform 160ms ease;
+}
+
+.skip-to-content:focus {
+  transform: translateY(0);
+}
+
+@media (max-width: 639px) {
+  .institutional-page {
+    padding-top: 7rem;
+  }
+
+  .institutional-card {
+    border-radius: 1.35rem;
+    padding: 1.15rem;
+  }
+
+  .institutional-content h2 {
+    margin-top: 1.65rem;
+  }
+
+  .institutional-content ul,
+  .institutional-content ol {
+    padding-left: 1.15rem;
+  }
+}

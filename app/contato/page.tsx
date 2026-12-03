@@ -1,5 +1,11 @@
+import type { Metadata } from "next";
 import { InstitutionalPage } from "@/components/pages/InstitutionalPage";
 import { waLink, WA_MESSAGES, WHATSAPP } from "@/lib/config";
+
+export const metadata: Metadata = {
+  title: "Contato",
+  description: "Entre em contato com a equipe do IPTV Play Brasil pelos canais oficiais.",
+};
 
 export default function ContatoPage() {
   return (

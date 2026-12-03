@@ -1,4 +1,10 @@
+import type { Metadata } from "next";
 import { InstitutionalPage } from "@/components/pages/InstitutionalPage";
+
+export const metadata: Metadata = {
+  title: "Sobre o serviço",
+  description: "Conheça o IPTV Play Brasil, sua proposta e os canais oficiais de atendimento.",
+};
 
 export default function SobrePage() {
   return (

@@ -7,12 +7,20 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-const display = Space_Grotesk({ subsets: ["latin"], variable: "--font-space", weight: ["500","600","700"], display: "swap" });
+const display = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-space",
+  weight: ["500", "600", "700"],
+  display: "swap",
+});
 
 export const metadata: Metadata = {
-  title: "IPTV Play Brasil — Seu entretenimento, seu jeito",
+  title: {
+    default: "IPTV Play Brasil — Seu entretenimento, seu jeito",
+    template: "%s | IPTV Play Brasil",
+  },
   description:
-    "Filmes, séries e canais ao vivo em uma experiência prática, com planos que cabem no seu bolso. Contrate pelo WhatsApp.",
+    "Conheça o IPTV Play Brasil, consulte as informações do serviço e fale com a equipe pelos canais oficiais.",
   openGraph: {
     title: "IPTV Play Brasil",
     description: "Seu entretenimento, seu jeito.",
@@ -26,9 +34,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="pt-BR" className={`${inter.variable} ${display.variable}`}>
       <body className="antialiased">
+        <a href="#main-content" className="skip-to-content">Pular para o conteúdo</a>
         <MotionConfig reducedMotion="user">
           <Header />
-          <main>{children}</main>
+          <main id="main-content" tabIndex={-1}>{children}</main>
           <Footer />
           <WhatsAppFloat />
         </MotionConfig>

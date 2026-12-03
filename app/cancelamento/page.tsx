@@ -1,4 +1,10 @@
+import type { Metadata } from "next";
 import { InstitutionalPage } from "@/components/pages/InstitutionalPage";
+
+export const metadata: Metadata = {
+  title: "Política de Cancelamento",
+  description: "Veja as informações publicadas sobre solicitações de cancelamento e atendimento do IPTV Play Brasil.",
+};
 
 export default function CancelamentoPage() {
   return (

@@ -1,4 +1,10 @@
+import type { Metadata } from "next";
 import { InstitutionalPage } from "@/components/pages/InstitutionalPage";
+
+export const metadata: Metadata = {
+  title: "Política de Reembolso",
+  description: "Consulte as informações de solicitação e análise de reembolso do IPTV Play Brasil.",
+};
 
 export default function ReembolsoPage() {
   return (
