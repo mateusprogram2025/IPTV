@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { Menu, X, UserRound } from "lucide-react";
 import { NAV_LINKS, waLink, WA_MESSAGES } from "@/lib/config";
 import { cn } from "@/lib/utils";
 import { Logo } from "@/components/brand/Logo";
@@ -46,9 +46,9 @@ export function Header() {
       "fixed left-0 right-0 top-0 z-50 transition-all duration-300",
       scrolled ? "glass border-b border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.35)]" : "bg-transparent"
     )}>
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 md:px-8">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-3 sm:gap-3 sm:px-4 md:px-8">
         <Link href="/" className="flex shrink-0 items-center" aria-label="IPTV Play Brasil" onClick={() => setOpen(false)}>
-          <Logo className="h-9 md:h-10" />
+          <Logo className="h-8 sm:h-9 md:h-10" />
         </Link>
         <nav aria-label="Navegação principal" className="hidden items-center gap-5 lg:flex">
           {NAV_LINKS.map((link) => (
@@ -57,8 +57,9 @@ export function Header() {
             </a>
           ))}
         </nav>
-        <div className="flex items-center gap-2">
-          <Link href="/entrar" className="hidden rounded-full border border-white/15 px-4 py-2 text-sm font-semibold text-white/75 transition hover:border-red/50 hover:text-white sm:inline-flex">
+        <div className="flex shrink-0 items-center gap-2">
+          <Link href="/entrar" className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full border border-white/20 bg-white/[.04] px-3 text-xs font-bold text-white transition hover:border-red/50 hover:bg-red/10 sm:gap-2 sm:px-4 sm:text-sm">
+            <UserRound className="h-4 w-4" />
             Entrar
           </Link>
           <a href={waLink(WA_MESSAGES.monthly)} target="_blank" rel="noopener noreferrer" className="hidden items-center gap-2 rounded-full bg-gradient-to-r from-red to-red-dark px-5 py-2 text-sm font-bold text-white shadow-[0_0_20px_rgba(240,0,36,0.4)] transition hover:scale-[1.03] hover:shadow-[0_0_30px_rgba(255,38,63,0.6)] sm:inline-flex">
@@ -89,8 +90,8 @@ export function Header() {
                 ))}
               </div>
               <div className="mt-auto space-y-3 pt-7">
-                <Link href="/entrar" onClick={() => setOpen(false)} className="inline-flex min-h-12 w-full items-center justify-center rounded-full border border-white/15 px-5 py-3 text-xs font-extrabold tracking-wide text-white">
-                  ENTRAR NA MINHA CONTA
+                <Link href="/entrar" onClick={() => setOpen(false)} className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-white/15 px-5 py-3 text-xs font-extrabold tracking-wide text-white">
+                  <UserRound className="h-4 w-4" /> ENTRAR NA MINHA CONTA
                 </Link>
                 <a href={waLink(WA_MESSAGES.doubts)} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)} className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-gradient-to-r from-red to-red-dark px-5 py-3 text-xs font-extrabold tracking-wide text-white shadow-[0_10px_30px_rgba(240,0,36,0.2)]">
                   FALAR COM A EQUIPE
