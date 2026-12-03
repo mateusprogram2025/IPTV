@@ -13,108 +13,174 @@
 }
 
 :root {
+  color-scheme: dark;
   --background: #050609;
   --foreground: #FFFFFF;
+  --surface: rgba(12, 14, 22, 0.78);
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
-html, body {
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
   background: #050609;
-  color: #FFFFFF;
-  font-family: var(--font-inter), system-ui, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
 }
 
 body {
   min-height: 100vh;
+  overflow-x: hidden;
   background:
-    radial-gradient(1400px 700px at 75% -5%, rgba(240,0,36,0.16), transparent 62%),
-    radial-gradient(1000px 600px at 15% 15%, rgba(255,38,63,0.08), transparent 65%),
-    radial-gradient(900px 500px at 50% 100%, rgba(143,0,24,0.12), transparent 70%),
+    radial-gradient(1200px 680px at 78% -8%, rgba(240, 0, 36, 0.13), transparent 62%),
+    radial-gradient(900px 600px at 8% 22%, rgba(255, 38, 63, 0.055), transparent 66%),
+    radial-gradient(900px 500px at 50% 100%, rgba(143, 0, 24, 0.09), transparent 70%),
     #050609;
   background-attachment: fixed;
+  color: var(--foreground);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-/* glass */
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: rgba(240, 0, 36, 0.42);
+  color: #fff;
+}
+
+section[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+/* Frosted surfaces */
 .glass {
-  background: rgba(8, 15, 32, 0.55);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255,255,255,0.06);
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  background: rgba(8, 15, 32, 0.62);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
 }
 
-/* neon border */
+/* Controlled red lighting */
 .neon-border {
-  box-shadow: 0 0 0 1px rgba(240,0,36,0.4), 0 0 30px rgba(240,0,36,0.25), inset 0 0 20px rgba(240,0,36,0.05);
+  box-shadow:
+    0 0 0 1px rgba(240, 0, 36, 0.32),
+    0 18px 58px rgba(240, 0, 36, 0.14),
+    inset 0 0 24px rgba(240, 0, 36, 0.045);
 }
 
-/* grid pattern */
+.hero-section {
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 76% 48%, rgba(240, 0, 36, 0.075), transparent 42%),
+    linear-gradient(180deg, rgba(5, 6, 9, 0.12), rgba(5, 6, 9, 0.24));
+}
+
+.hero-glow {
+  pointer-events: none;
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+}
+
+.hero-glow-primary {
+  top: 8%;
+  right: -12rem;
+  width: min(55vw, 42rem);
+  height: min(55vw, 42rem);
+  background: rgba(240, 0, 36, 0.105);
+}
+
+.hero-glow-secondary {
+  bottom: -18rem;
+  left: -12rem;
+  width: 34rem;
+  height: 34rem;
+  background: rgba(143, 0, 24, 0.12);
+}
+
+.hero-display-halo {
+  pointer-events: none;
+  position: absolute;
+  inset: 8% 4%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(240, 0, 36, 0.21), transparent 68%);
+  filter: blur(48px);
+}
+
+/* Subtle technical grid */
 .grid-bg {
   background-image:
-    linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
   background-size: 60px 60px;
 }
 
-/* focus */
-a:focus-visible, button:focus-visible {
+/* Keyboard focus */
+a:focus-visible,
+button:focus-visible {
   outline: 2px solid #FF263F;
   outline-offset: 3px;
   border-radius: 8px;
 }
 
-/* scrollbar */
-::-webkit-scrollbar { width: 10px; }
-::-webkit-scrollbar-track { background: #050609; }
-::-webkit-scrollbar-thumb { background: #8F0018; border-radius: 5px; }
-
-/* reduce motion */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
 }
 
-/* shimmer button */
+::-webkit-scrollbar-track {
+  background: #050609;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 2px solid #050609;
+  border-radius: 999px;
+  background: #8F0018;
+}
+
+/* Shimmer */
 @keyframes shimmer {
   0% { transform: translateX(-100%); }
   100% { transform: translateX(100%); }
 }
+
 .shimmer::after {
-  content: "";
+  pointer-events: none;
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
   transform: translateX(-100%);
   animation: shimmer 2.4s infinite;
-  pointer-events: none;
+  content: "";
 }
 
-/* float */
+/* Floating detail */
 @keyframes floaty {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-14px); }
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
 }
-.floaty { animation: floaty 4s ease-in-out infinite; }
 
-/* glow pulse */
+.floaty {
+  animation: floaty 4.5s ease-in-out infinite;
+}
+
+/* Glow pulse */
 @keyframes glowpulse {
-  0%, 100% { box-shadow: 0 0 30px rgba(240,0,36,0.35); }
-  50% { box-shadow: 0 0 60px rgba(255,38,63,0.6); }
-}
-.glowpulse { animation: glowpulse 2.6s ease-in-out infinite; }
-
-/* border beam */
-@keyframes borderbeam {
-  0% { offset-distance: 0%; }
-  100% { offset-distance: 100%; }
+  0%, 100% { box-shadow: 0 0 24px rgba(240, 0, 36, 0.25); }
+  50% { box-shadow: 0 0 42px rgba(255, 38, 63, 0.42); }
 }
 
-/* text gradient */
+.glowpulse {
+  animation: glowpulse 3.2s ease-in-out infinite;
+}
+
+/* Text gradients */
 .text-gradient {
   background: linear-gradient(135deg, #FFFFFF 0%, #FF263F 60%, #F00024 100%);
   -webkit-background-clip: text;
@@ -127,4 +193,33 @@ a:focus-visible, button:focus-visible {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+@media (max-width: 767px) {
+  body {
+    background-attachment: scroll;
+  }
+
+  .hero-section {
+    background:
+      radial-gradient(ellipse at 78% 42%, rgba(240, 0, 36, 0.07), transparent 48%),
+      #050609;
+  }
+
+  .hero-glow-primary {
+    right: -16rem;
+    width: 32rem;
+    height: 32rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
