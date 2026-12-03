@@ -7,10 +7,12 @@ import { Menu, X, UserRound } from "lucide-react";
 import { NAV_LINKS, waLink, WA_MESSAGES } from "@/lib/config";
 import { cn } from "@/lib/utils";
 import { Logo } from "@/components/brand/Logo";
+import { createClient } from "@/lib/supabase/client";
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
@@ -19,6 +21,17 @@ export function Header() {
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const supabase = createClient();
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      setIsAuthenticated(Boolean(session?.user));
+    });
+
+    return () => subscription.unsubscribe();
   }, []);
 
   useEffect(() => {
@@ -40,6 +53,9 @@ export function Header() {
   }, [open]);
 
   const sectionHref = (href: string) => (href.startsWith("#") ? `/${href}` : href);
+  const accountHref = isAuthenticated ? "/conta" : "/entrar";
+  const accountLabel = isAuthenticated ? "Minha conta" : "Entrar";
+  const mobileAccountLabel = isAuthenticated ? "MINHA CONTA" : "ENTRAR NA MINHA CONTA";
 
   return (
     <header className={cn(
@@ -58,9 +74,9 @@ export function Header() {
           ))}
         </nav>
         <div className="flex shrink-0 items-center gap-2">
-          <Link href="/entrar" className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full border border-white/20 bg-white/[.04] px-3 text-xs font-bold text-white transition hover:border-red/50 hover:bg-red/10 sm:gap-2 sm:px-4 sm:text-sm">
+          <Link href={accountHref} className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full border border-white/20 bg-white/[.04] px-3 text-xs font-bold text-white transition hover:border-red/50 hover:bg-red/10 sm:gap-2 sm:px-4 sm:text-sm">
             <UserRound className="h-4 w-4" />
-            Entrar
+            {accountLabel}
           </Link>
           <a href={waLink(WA_MESSAGES.monthly)} target="_blank" rel="noopener noreferrer" className="hidden items-center gap-2 rounded-full bg-gradient-to-r from-red to-red-dark px-5 py-2 text-sm font-bold text-white shadow-[0_0_20px_rgba(240,0,36,0.4)] transition hover:scale-[1.03] hover:shadow-[0_0_30px_rgba(255,38,63,0.6)] sm:inline-flex">
             ASSINAR AGORA
@@ -90,8 +106,8 @@ export function Header() {
                 ))}
               </div>
               <div className="mt-auto space-y-3 pt-7">
-                <Link href="/entrar" onClick={() => setOpen(false)} className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-white/15 px-5 py-3 text-xs font-extrabold tracking-wide text-white">
-                  <UserRound className="h-4 w-4" /> ENTRAR NA MINHA CONTA
+                <Link href={accountHref} onClick={() => setOpen(false)} className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-white/15 px-5 py-3 text-xs font-extrabold tracking-wide text-white">
+                  <UserRound className="h-4 w-4" /> {mobileAccountLabel}
                 </Link>
                 <a href={waLink(WA_MESSAGES.doubts)} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)} className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-gradient-to-r from-red to-red-dark px-5 py-3 text-xs font-extrabold tracking-wide text-white shadow-[0_10px_30px_rgba(240,0,36,0.2)]">
                   FALAR COM A EQUIPE
