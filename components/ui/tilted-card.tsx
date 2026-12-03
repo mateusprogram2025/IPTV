@@ -13,24 +13,32 @@ export function TiltedCard({
   glare?: boolean;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const rx = useSpring(0, { stiffness: 150, damping: 15 });
-  const ry = useSpring(0, { stiffness: 150, damping: 15 });
-  const gx = useMotionValue(50);
-  const gy = useMotionValue(50);
+  const rotateX = useSpring(0, { stiffness: 150, damping: 15 });
+  const rotateY = useSpring(0, { stiffness: 150, damping: 15 });
 
-  const handleMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!ref.current) return;
-    const r = ref.current.getBoundingClientRect();
-    const px = (e.clientX - r.left) / r.width - 0.5;
-    const py = (e.clientY - r.top) / r.height - 0.5;
-    ry.set(px * 18);
-    rx.set(-py * 18);
-    gx.set((px + 0.5) * 100);
-    gy.set((py + 0.5) * 100);
+  const handleMove = (event: React.MouseEvent<HTMLDivElement>) => {
+    const element = ref.current;
+    if (!element) return;
+
+    const bounds = element.getBoundingClientRect();
+    if (bounds.width === 0 || bounds.height === 0) return;
+
+    const x = (event.clientX - bounds.left) / bounds.width;
+    const y = (event.clientY - bounds.top) / bounds.height;
+
+    rotateY.set((x - 0.5) * 18);
+    rotateX.set((0.5 - y) * 18);
+
+    // CSS custom properties update the glare without forcing React re-renders.
+    element.style.setProperty("--glare-x", `${x * 100}%`);
+    element.style.setProperty("--glare-y", `${y * 100}%`);
   };
+
   const handleLeave = () => {
-    rx.set(0);
-    ry.set(0);
+    rotateX.set(0);
+    rotateY.set(0);
+    ref.current?.style.setProperty("--glare-x", "50%");
+    ref.current?.style.setProperty("--glare-y", "50%");
   };
 
   return (
@@ -38,15 +46,22 @@ export function TiltedCard({
       ref={ref}
       onMouseMove={handleMove}
       onMouseLeave={handleLeave}
-      style={{ rotateX: rx, rotateY: ry, transformStyle: "preserve-3d", perspective: 1000 }}
+      style={{
+        rotateX,
+        rotateY,
+        transformStyle: "preserve-3d",
+        perspective: 1000,
+      }}
       className={cn("relative", className)}
     >
       {children}
       {glare && (
         <motion.div
+          aria-hidden="true"
           className="pointer-events-none absolute inset-0 rounded-[inherit] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
           style={{
-            background: `radial-gradient(circle at ${gx.get()}% ${gy.get()}%, rgba(255,255,255,0.18), transparent 60%)`,
+            background:
+              "radial-gradient(circle at var(--glare-x, 50%) var(--glare-y, 50%), rgba(255,255,255,0.18), transparent 60%)",
           }}
         />
       )}

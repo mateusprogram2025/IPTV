@@ -16,11 +16,11 @@ export function Footer() {
           <div>
             <h4 className="mb-3 text-sm font-bold text-white">Navegação</h4>
             <ul className="space-y-2 text-sm text-gray">
-              <li><a href="#inicio" className="hover:text-white">Início</a></li>
-              <li><a href="#servico" className="hover:text-white">Conheça o serviço</a></li>
-              <li><a href="#aplicativos" className="hover:text-white">Aplicativos</a></li>
-              <li><a href="#planos" className="hover:text-white">Planos</a></li>
-              <li><a href="#faq" className="hover:text-white">FAQ</a></li>
+              <li><a href="/#inicio" className="hover:text-white">Início</a></li>
+              <li><a href="/#servico" className="hover:text-white">Conheça o serviço</a></li>
+              <li><a href="/#aplicativos" className="hover:text-white">Aplicativos</a></li>
+              <li><a href="/#planos" className="hover:text-white">Planos</a></li>
+              <li><a href="/#faq" className="hover:text-white">FAQ</a></li>
             </ul>
           </div>
           <div>

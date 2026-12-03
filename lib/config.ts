@@ -122,14 +122,10 @@ export const FAQS = [
   { q: "Como entro em contato com o suporte?", a: "Todo o suporte é realizado pelo WhatsApp no número oficial." },
   { q: "Posso cancelar minha assinatura?", a: "Sim. Você pode solicitar o cancelamento a qualquer momento pelo WhatsApp, conforme as condições da política de cancelamento." },
   { q: "Existe reembolso?", a: "O reembolso pode ser solicitado em situações previstas na legislação e nas políticas do serviço. Consulte a Política de Reembolso." },
-  { q: "Como contratar?", a: "Escolha o plano desejado no site e clique em contratar. Você será direcionado ao WhatsApp com a mensagem preenchida para finalizar." },
-  { q: "Como solicitar um teste?", a: "Entre em contato pelo WhatsApp e consulte a disponibilidade do teste gratuito." },
   { q: "Como funciona a ativação?", a: "A ativação ocorre após a confirmação da contratação, com envio das orientações pelo WhatsApp." },
   { q: "Quais são os planos disponíveis?", a: "Mensal, trimestral, semestral e anual, com valores e equivalentes mensais na seção de planos." },
   { q: "Como realizar o pagamento?", a: "O pagamento é combinado diretamente pelo WhatsApp, conforme as condições informadas." },
-  { q: "Como solicitar suporte?", a: "Todo o suporte é realizado pelo WhatsApp oficial." },
   { q: "O que fazer quando o acesso apresentar problemas?", a: "Contate o suporte pelo WhatsApp para análise e orientação." },
-  { q: "Como entrar em contato?", a: "Pelo WhatsApp oficial ou pela página de Contato." },
 ];
 
 export const STEPS = [
