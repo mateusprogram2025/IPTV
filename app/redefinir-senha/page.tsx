@@ -1,6 +1,7 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { useState } from "react";
+import type { FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
@@ -43,22 +44,12 @@ export default function RedefinirSenhaPage() {
         <p className="text-[11px] font-bold uppercase tracking-[.24em] text-red-neon">IPTV Play Brasil</p>
         <h1 className="mt-2 font-display text-3xl font-bold text-white">Nova senha</h1>
         <p className="mt-2 text-sm text-white/50">Escolha uma senha nova para sua conta.</p>
-        {success ? (
-          <p role="status" className="mt-6 rounded-xl border border-emerald-500/20 bg-emerald-500/10 p-4 text-sm text-emerald-200">Senha atualizada! Redirecionando para o login...</p>
-        ) : (
-          <form onSubmit={handleSubmit} className="mt-7 space-y-4">
-            <label className="block text-xs font-semibold text-white/65">Nova senha
-              <input required minLength={6} type="password" autoComplete="new-password" value={password} onChange={(event) => setPassword(event.target.value)} className="mt-2 h-12 w-full rounded-xl border border-white/10 bg-black/25 px-4 text-sm text-white outline-none focus:border-red/60" />
-            </label>
-            <label className="block text-xs font-semibold text-white/65">Confirme a nova senha
-              <input required minLength={6} type="password" autoComplete="new-password" value={confirmation} onChange={(event) => setConfirmation(event.target.value)} className="mt-2 h-12 w-full rounded-xl border border-white/10 bg-black/25 px-4 text-sm text-white outline-none focus:border-red/60" />
-            </label>
-            {error && <p role="alert" className="rounded-xl border border-red-500/25 bg-red-500/10 p-3 text-xs text-red-200">{error}</p>}
-            <button disabled={loading} className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-red to-red-dark text-sm font-bold text-white disabled:opacity-60">
-              {loading && <LoaderCircle className="h-4 w-4 animate-spin" />} Atualizar senha
-            </button>
-          </form>
-        )}
+        {success ? <p role="status" className="mt-6 rounded-xl border border-emerald-500/20 bg-emerald-500/10 p-4 text-sm text-emerald-200">Senha atualizada! Redirecionando para o login...</p> : <form onSubmit={handleSubmit} className="mt-7 space-y-4">
+          <label className="block text-xs font-semibold text-white/65">Nova senha<input required minLength={6} type="password" autoComplete="new-password" value={password} onChange={(event) => setPassword(event.target.value)} className="mt-2 h-12 w-full rounded-xl border border-white/10 bg-black/25 px-4 text-sm text-white outline-none focus:border-red/60" /></label>
+          <label className="block text-xs font-semibold text-white/65">Confirme a nova senha<input required minLength={6} type="password" autoComplete="new-password" value={confirmation} onChange={(event) => setConfirmation(event.target.value)} className="mt-2 h-12 w-full rounded-xl border border-white/10 bg-black/25 px-4 text-sm text-white outline-none focus:border-red/60" /></label>
+          {error && <p role="alert" className="rounded-xl border border-red-500/25 bg-red-500/10 p-3 text-xs text-red-200">{error}</p>}
+          <button disabled={loading} className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-red to-red-dark text-sm font-bold text-white disabled:opacity-60">{loading && <LoaderCircle className="h-4 w-4 animate-spin" />} Atualizar senha</button>
+        </form>}
       </section>
     </main>
   );
